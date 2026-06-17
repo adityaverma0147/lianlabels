@@ -180,6 +180,13 @@
   .headerScrolled .navLink:hover {
     color: var(--accent-gold);
   }
+  
+  .searchBarWrapper.isOpen {
+    width: 250px !important;
+  }
+  .searchResultsDropdown {
+    width: 250px !important;
+  }
 }
 
 .searchContainer {
