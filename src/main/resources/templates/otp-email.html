@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #3b82f6;
+            color: #ffffff;
+            padding: 20px;
+            text-align: left;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px;
+        }
+        .content p {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .otp-box {
+            display: inline-block;
+            background-color: #fceea7;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+        .footer {
+            background-color: #3b82f6;
+            padding: 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lian Labels</h1>
+        </div>
+        <div class="content">
+            <p>Your <strong>OTP</strong> for account verification is :</p>
+            <p class="otp-box">{{OTP}}</p>
+            <p>This <strong>OTP</strong> is valid for 10 minutes. If you didn't request this, please contact us immediately.</p>
+            <p>Best Regards,<br><strong>Team Lian Labels</strong></p>
+        </div>
+        <div class="footer">
+            <p><strong>Lian Labels - Your Style is Your Network</strong></p>
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+            <p><a href="mailto:support@lianlabels.com">support@lianlabels.com</a></p>
+        </div>
+    </div>
+</body>
+</html>

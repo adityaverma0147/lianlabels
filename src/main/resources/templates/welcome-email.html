@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Lian Labels!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #3b82f6;
+            color: #ffffff;
+            padding: 20px;
+            text-align: left;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px;
+        }
+        .content h2 {
+            font-size: 22px;
+            color: #1f2937;
+            margin-top: 0;
+        }
+        .content p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .coupon-box {
+            background-color: #f3f4f6;
+            border: 2px dashed #3b82f6;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+        .products {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .product {
+            width: 32%;
+            text-align: center;
+        }
+        .product img {
+            width: 100%;
+            border-radius: 4px;
+            height: auto;
+            transition: transform 0.2s;
+        }
+        .product a {
+            display: block;
+        }
+        .footer {
+            background-color: #3b82f6;
+            padding: 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lian Labels</h1>
+        </div>
+        <div class="content">
+            <h2>Welcome to Lian Labels!</h2>
+            <p>Hi {{NAME}},</p>
+            <p>You can start shopping the latest collections and exploring our exclusive products today.</p>
+            
+            <a href="http://localhost:3000/login" class="btn">Log In Now</a>
+            
+            <p>As a special welcome gift, use the coupon code below on your first order to get 15% off:</p>
+            <div class="coupon-box">
+                WELCOME15
+            </div>
+
+            <p style="margin-top: 30px; margin-bottom: 10px;"><strong>Check out our latest arrivals:</strong></p>
+            <div class="products">
+                <div class="product">
+                    <a href="http://localhost:3000/new-arrivals">
+                        <img src="https://res.cloudinary.com/dpmvrldsf/image/upload/v1/ecommerce/hero/hero1.jpg" alt="New Arrival 1">
+                    </a>
+                </div>
+                <div class="product">
+                    <a href="http://localhost:3000/new-arrivals">
+                        <img src="https://res.cloudinary.com/dpmvrldsf/image/upload/v1/ecommerce/hero/hero2.jpg" alt="New Arrival 2">
+                    </a>
+                </div>
+                <div class="product">
+                    <a href="http://localhost:3000/new-arrivals">
+                        <img src="https://res.cloudinary.com/dpmvrldsf/image/upload/v1/ecommerce/hero/hero3.jpg" alt="New Arrival 3">
+                    </a>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px;">Thanks for choosing Lian Labels.<br><strong>- Team Lian Labels</strong></p>
+        </div>
+        <div class="footer">
+            <p><strong>Lian Labels - Your Style is Your Network</strong></p>
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+            <p><a href="mailto:support@lianlabels.com">support@lianlabels.com</a></p>
+        </div>
+    </div>
+</body>
+</html>
