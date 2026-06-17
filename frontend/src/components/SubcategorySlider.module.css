@@ -1,0 +1,93 @@
+.sliderContainer {
+  width: 100%;
+  margin: 1rem 0 2rem 0;
+  position: relative;
+}
+
+.slider {
+  display: flex;
+  overflow-x: auto;
+  gap: 1.5rem;
+  padding: 0.5rem 1rem 1rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color, #eee) transparent;
+  align-items: flex-start;
+}
+
+.slider::-webkit-scrollbar {
+  height: 4px;
+}
+
+.slider::-webkit-scrollbar-thumb {
+  background-color: var(--border-color, #eee);
+  border-radius: 4px;
+}
+
+.circleWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.imageContainer {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  padding: 3px; /* Space for the border */
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circleImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.categoryName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-color, #333);
+  text-align: center;
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Active State */
+.active .imageContainer {
+  border-color: #800000; /* Maroon color */
+}
+
+.active .categoryName {
+  color: #800000;
+  font-weight: 600;
+}
+
+.active::after {
+  content: '✓';
+  position: absolute;
+  bottom: 25px; /* Adjust based on text height */
+  right: 15px;
+  background-color: #800000;
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: bold;
+  border: 2px solid white;
+}

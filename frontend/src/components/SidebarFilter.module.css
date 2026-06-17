@@ -1,0 +1,170 @@
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color, #eaeaec);
+  padding-right: 2rem;
+  padding-top: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, #eaeaec);
+}
+
+.header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: var(--text-color, #282c3f);
+}
+
+.clearBtn {
+  color: #ff3f6c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.clearBtn:hover {
+  opacity: 0.7;
+}
+
+.filterSection {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color, #eaeaec);
+}
+
+.sectionTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0 0 1.2rem 0;
+  color: var(--text-color, #282c3f);
+  text-transform: uppercase;
+}
+
+.checkboxList, .radioList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.checkboxLabel, .radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #535766);
+  transition: color 0.2s ease;
+}
+
+.checkboxLabel:hover, .radioLabel:hover {
+  color: var(--text-color, #282c3f);
+}
+
+.checkboxLabel input[type="checkbox"], .radioLabel input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #ff3f6c;
+  margin: 0;
+}
+
+.checkboxText, .radioText {
+  flex: 1;
+}
+
+.colorSwatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid #eaeaec;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.priceRange {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.priceInput {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #eaeaec;
+  border-radius: 4px;
+  width: 100%;
+  font-size: 0.9rem;
+  background-color: #fcfcfc;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  color: var(--text-color, #282c3f);
+}
+
+.priceInput:focus {
+  outline: none;
+  border-color: #ff3f6c;
+  background-color: #fff;
+}
+
+.mobileToggleBtn {
+  display: none;
+  background-color: var(--text-primary);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.closeDrawerBtn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .mobileToggleBtn {
+    display: block;
+  }
+  
+  .closeDrawerBtn {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: white;
+    z-index: 1000;
+    padding: 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: left 0.3s ease;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+}

@@ -1,0 +1,249 @@
+.container {
+  padding: 8rem 2rem 4rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.cartGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+}
+
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 3/4;
+  background-color: var(--surface-color);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.itemName {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.itemSku {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--border-color);
+  width: fit-content;
+  padding: 0.2rem;
+}
+
+.qtyBtn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.qtyBtn:hover {
+  color: var(--accent-gold);
+}
+
+.itemActions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.price {
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+}
+
+.removeBtn {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.removeBtn:hover {
+  color: var(--error-color);
+}
+
+/* Order Summary */
+.summary {
+  background-color: var(--surface-color);
+  padding: 2rem;
+  height: fit-content;
+}
+
+.summaryTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.summaryTotal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--accent-gold);
+}
+
+.checkoutBtn {
+  display: block;
+  width: 100%;
+  background-color: var(--text-primary);
+  color: var(--bg-color);
+  padding: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 2rem;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.checkoutBtn:hover {
+  background-color: var(--accent-gold);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.emptyText {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.continueBtn {
+  display: inline-block;
+  border: 1px solid var(--text-primary);
+  padding: 1rem 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.continueBtn:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-color);
+}
+
+@media (max-width: 900px) {
+  .cartGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cartItem {
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .itemActions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .itemName {
+    font-size: 0.85rem;
+  }
+
+  .itemSku {
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .price {
+    font-size: 1rem;
+  }
+
+  .qtyBtn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .quantityControls {
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .checkoutBtn {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+
+  .continueBtn {
+    padding: 0.8rem 2rem;
+    font-size: 0.85rem;
+  }
+}

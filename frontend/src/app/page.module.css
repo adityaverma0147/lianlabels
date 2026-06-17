@@ -1,0 +1,847 @@
+.main {
+  width: 100%;
+}
+
+.hero {
+  height: 100vh;
+  min-height: 800px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+.heroSlide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.heroSlide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.heroImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .sectionTitle {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.heroTitle {
+  font-size: 5rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.heroSubtitle {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  max-width: 600px;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 2.8rem;
+  }
+  .heroSubtitle {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+}
+
+.primaryBtn {
+  background-color: var(--text-primary);
+  color: var(--bg-color);
+  padding: 1rem 3rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent-gold);
+  color: var(--bg-color);
+}
+
+@media (max-width: 600px) {
+  .primaryBtn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Watermark wrapper for homepage */
+.watermarkWrapper {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-color);
+}
+
+.sareeWatermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Placed on the left side */
+  bottom: -4rem;
+  /* Extend exactly through the 4rem footer margin-top */
+  width: 50%;
+  max-width: 600px;
+  background-image: url('/saree-watermark.png');
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  /* Anchor exactly to the bottom of the container */
+  background-size: contain;
+  mix-blend-mode: multiply;
+  /* Removes white background */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Coupon Banner Section */
+.couponSection {
+  padding: 3rem 0;
+  /* Even 3rem padding above and below */
+  width: 100%;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.couponWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  max-width: var(--max-width);
+}
+
+.coupon {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #B82C40, #E63946, #6B1724, #B82C40);
+  background-size: 300% 100%;
+  animation: shineGradient 6s linear infinite;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  overflow: hidden;
+  /* For rounded corners to cut off dashed line */
+}
+
+@keyframes shineGradient {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.couponLeft {
+  flex: 7;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px dashed rgba(255, 255, 255, 0.5);
+  position: relative;
+}
+
+.couponLeft h3 {
+  font-family: var(--font-body);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  /* explicitly set white */
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.couponRight {
+  flex: 3;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.couponRight p {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #ffffff;
+  /* explicitly set white */
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Cutout circles */
+.couponLeft::before,
+.couponLeft::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--bg-color);
+  /* Match body bg */
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* slight inset shadow for depth */
+}
+
+.couponLeft::before {
+  top: -12px;
+}
+
+.couponLeft::after {
+  bottom: -12px;
+}
+
+@media (max-width: 768px) {
+  .coupon {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .couponLeft {
+    border-right: none;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.4);
+    padding: 1rem;
+  }
+
+  .couponLeft h3 {
+    font-size: 1.5rem;
+  }
+
+  .couponRight {
+    padding: 1rem;
+  }
+
+  .couponRight p {
+    font-size: 1rem;
+  }
+
+  /* Move cutouts to the sides on mobile */
+  .couponLeft::before,
+  .couponLeft::after {
+    right: auto;
+    bottom: -12px;
+  }
+
+  .couponLeft::before {
+    left: -12px;
+    top: auto;
+  }
+
+  .couponLeft::after {
+    right: -12px;
+  }
+}
+
+.section {
+  padding: 0 0 3rem 0;
+  /* Remove top padding since coupon has bottom padding, keep bottom padding */
+  position: relative;
+  z-index: 10;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 5rem;
+  position: relative;
+  padding: 2rem 0 4rem;
+  /* More padding on the bottom moves the text slightly up relative to the background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sectionHeader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-image: url('/pattern-horizontal.png');
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sectionTitle {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.sectionHeader .sectionTitle {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8), 0 0 5px rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.5rem;
+}
+
+.sectionHeader .heroSubtitle {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .sectionHeader {
+    padding: 1.5rem 0 2rem;
+    margin-bottom: 2rem;
+  }
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+  .sectionHeader .heroSubtitle {
+    font-size: 0.9rem;
+  }
+}
+
+/* Deals Slider Section */
+.dealsSlider {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--surface-color);
+}
+
+.dealsSlider::-webkit-scrollbar {
+  height: 8px;
+}
+
+.dealsSlider::-webkit-scrollbar-track {
+  background: var(--surface-color);
+  border-radius: 4px;
+}
+
+.dealsSlider::-webkit-scrollbar-thumb {
+  background-color: var(--accent-gold);
+  border-radius: 4px;
+}
+
+.dealCard {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+  background: var(--surface-color);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dealCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.discountBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #4CAF50;
+  /* Green badge typical for deals */
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.dealImageWrapper {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  background-color: var(--surface-color);
+  overflow: hidden;
+}
+
+.dealImage {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.dealCard:hover .dealImage {
+  transform: scale(1.05);
+}
+
+.dealImageFallback {
+  width: 100%;
+  height: 100%;
+  background-color: var(--border-color);
+}
+
+.dealContent {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.dealTitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dealPriceRow {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dealPrice {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dealOriginalPrice {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.dealCardSkeleton {
+  flex: 0 0 240px;
+  height: 400px;
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .dealCard,
+  .dealCardSkeleton {
+    flex: 0 0 220px;
+  }
+}
+
+/* End of Season Sale */
+.eossSection {
+  padding: 0 0 3rem 0;
+  position: relative;
+  z-index: 10;
+}
+
+.eossContainer {
+  background-color: #333333;
+  /* Charcoal */
+  background-image: url('/pattern-eoss.png');
+  background-repeat: repeat;
+  background-size: 400px;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.eossHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+}
+
+.eossTitle {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.02em;
+}
+
+.eossNavBtn {
+  background-color: #ffffff;
+  color: #000000;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+.eossNavBtn:hover {
+  transform: scale(1.1);
+}
+
+.eossGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.eossCard {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.eossImageWrapper {
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.eossImageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eossCardContent {
+  padding: 1rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.eossCardTitle {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.eossCardDiscount {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Animations */
+.eossCardFade {
+  animation: fadeChange 0.5s ease-in-out;
+}
+
+@keyframes fadeChange {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  /* Let auto-fill handle columns automatically */
+}
+
+@media (max-width: 500px) {
+  .eossGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* Recently Viewed Section */
+.recentlyViewedContainer {
+  background-color: var(--text-primary);
+  /* Maroon */
+  background-image: url('/pattern-recently-viewed.png');
+  background-repeat: repeat;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure pattern stays behind content if using pseudo element */
+/* But since it's background-image on the container, it's fine. */
+
+.recentlyViewedTitle {
+  color: var(--text-primary);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 1px 1px 3px rgba(255, 255, 255, 1);
+  letter-spacing: 0.02em;
+}
+
+.recentlyViewedNavBtn {
+  background-color: var(--text-primary);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.recentlyViewedNavBtn:hover {
+  transform: scale(1.1);
+  background-color: var(--accent-gold);
+}
+
+.recentlyViewedSection {
+  padding-bottom: 1rem;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 10;
+}
+
+.discoverSection {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.discoverHeader {
+  margin-bottom: 2rem;
+  padding-left: 0.5rem;
+}
+
+.discoverTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.discoverGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.discoverCardSkeleton {
+  background-color: #ffffff;
+  border-radius: 8px;
+  height: 350px;
+  border: 1px solid var(--border-color);
+  animation: pulse 1.5s infinite ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.discoverCard {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.discoverCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.discoverImageWrapper {
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--surface-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.discoverImageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discoverCardContent {
+  padding: 1rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.discoverCardTitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.discoverCardPriceRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.discoverCardPrice {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.discoverCardOriginalPrice {
+  font-size: 0.9rem;
+  color: #888;
+  text-decoration: line-through;
+}
+
+@media (max-width: 900px) {
+  /* Let auto-fill handle columns automatically */
+}
+
+@media (max-width: 500px) {
+  .discoverGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.scrollItemWrapper {
+  flex: 0 0 240px;
+  max-width: 240px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .scrollItemWrapper {
+    width: calc(50% - 0.5rem);
+    flex: 0 0 calc(50% - 0.5rem);
+    max-width: none;
+  }
+}
+

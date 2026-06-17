@@ -1,0 +1,71 @@
+.bagsContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bag {
+  position: absolute;
+  opacity: 0.05; /* very subtle */
+  animation: float ease-in-out infinite alternate;
+  color: var(--accent-gold);
+}
+
+.parcel {
+  position: absolute;
+  opacity: 0.04; /* slightly more subtle than bags */
+  animation: float ease-in-out infinite alternate;
+  color: var(--text-primary); /* parcels use primary text color */
+}
+
+.cart {
+  position: absolute;
+  opacity: 0.04; /* same subtle opacity as parcels */
+  animation: float ease-in-out infinite alternate;
+  color: var(--text-primary); 
+}
+
+.bag1 { top: 10%; left: 5%; width: 120px; animation-duration: 25s; animation-name: float1; }
+.bag2 { top: 60%; left: 85%; width: 180px; animation-duration: 22s; animation-delay: -5s; animation-name: float2; }
+.bag3 { top: 15%; left: 80%; width: 90px; animation-duration: 28s; animation-delay: -10s; animation-name: float3; }
+.bag4 { top: 75%; left: 10%; width: 150px; animation-duration: 20s; animation-delay: -15s; animation-name: float4; }
+.bag5 { top: 40%; left: 25%; width: 70px; animation-duration: 30s; animation-delay: -8s; animation-name: float1; }
+.bag6 { top: 35%; left: 65%; width: 110px; animation-duration: 26s; animation-delay: -2s; animation-name: float2; }
+
+.parcel1 { top: 25%; left: 15%; width: 140px; animation-duration: 24s; animation-delay: -3s; animation-name: float3; }
+.parcel2 { top: 50%; left: 75%; width: 160px; animation-duration: 27s; animation-delay: -12s; animation-name: float4; }
+.parcel3 { top: 80%; left: 60%; width: 100px; animation-duration: 21s; animation-delay: -7s; animation-name: float1; }
+
+.cart1 { top: 5%; left: 40%; width: 110px; animation-duration: 29s; animation-delay: -11s; animation-name: float2; }
+.cart2 { top: 70%; left: 35%; width: 130px; animation-duration: 23s; animation-delay: -6s; animation-name: float3; }
+.cart3 { top: 30%; left: 90%; width: 90px; animation-duration: 26s; animation-delay: -14s; animation-name: float4; }
+.cart4 { top: 55%; left: 8%; width: 140px; animation-duration: 31s; animation-delay: -9s; animation-name: float1; }
+
+@keyframes float1 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, -30px) rotate(5deg); }
+  100% { transform: translate(-10px, 20px) rotate(-5deg); }
+}
+
+@keyframes float2 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-25px, -20px) rotate(-8deg); }
+  100% { transform: translate(15px, 25px) rotate(4deg); }
+}
+
+@keyframes float3 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(30px, 10px) rotate(10deg); }
+  100% { transform: translate(-20px, -15px) rotate(-6deg); }
+}
+
+@keyframes float4 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-15px, 30px) rotate(-4deg); }
+  100% { transform: translate(25px, -20px) rotate(8deg); }
+}

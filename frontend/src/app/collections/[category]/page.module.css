@@ -1,0 +1,133 @@
+.pageWrapper {
+  width: 100%;
+  padding-top: 7rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+  min-height: 80vh;
+}
+
+.layout {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: 0 2rem;
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Prevents overflow from flex children */
+}
+
+.sliderSection {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 2rem;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, #eaeaec);
+}
+
+.productCount {
+  font-size: 0.95rem;
+  color: var(--text-color, #282c3f);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Fallback skeletons */
+.cardSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.imageWrapperSkeleton {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background-color: var(--surface-color, #f5f5f5);
+  border-radius: 8px;
+  animation: pulse 1.5s infinite;
+}
+
+.detailsSkeleton {
+  height: 1rem;
+  width: 70%;
+  background-color: var(--surface-color, #f5f5f5);
+  border-radius: 4px;
+  animation: pulse 1.5s infinite;
+}
+
+.noProducts {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--text-secondary, #535766);
+}
+
+.clearBtnAlt {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  border: 1px solid #ff3f6c;
+  color: #ff3f6c;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.heroPattern {
+  width: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(107, 33, 49, 0.02),
+    rgba(107, 33, 49, 0.02) 10px,
+    transparent 10px,
+    transparent 11px
+  );
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.clearBtnAlt:hover {
+  background-color: #fff0f3;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
